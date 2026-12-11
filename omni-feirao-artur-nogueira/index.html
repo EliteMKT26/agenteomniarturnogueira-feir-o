@@ -102,6 +102,8 @@
   .agente{border:2px solid #e3e7f2;border-radius:22px;padding:28px;text-align:center;transition:border-color .2s,transform .2s}
   .agente:hover{border-color:var(--laranja);transform:translateY(-4px)}
   .avatar{width:74px;height:74px;border-radius:50%;margin:0 auto 14px;background:var(--azul);color:#fff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;border:4px solid var(--laranja)}
+  .avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}
+  .agente .avatar{width:96px;height:96px}
   .agente h3{font-size:22px;color:var(--azul-esc)}
   .agente small{display:block;color:#6a7190;margin-bottom:18px}
   .agente .btn{width:100%;justify-content:center;padding:14px}
@@ -245,8 +247,8 @@
 <script>
   // ===== AGENTES (para trocar, edite aqui) =====
   const AGENTES = [
-    { nome: "Francisco", whats: "5519998199493", tel: "(19) 99819-9493" },
-    { nome: "Julhiano",  whats: "5519998063624", tel: "(19) 99806-3624" }
+    { nome: "Francisco", foto: "francisco.jpg", whats: "5519998199493", tel: "(19) 99819-9493" },
+    { nome: "Julhiano", foto: "julhiano.jpg", whats: "5519998063624", tel: "(19) 99806-3624" }
   ];
   const MSG = "Olá! Vi a página do Mega Feirão Omni em Artur Nogueira e quero saber mais.";
   const FIM = new Date("2026-12-20T23:59:59-03:00");
@@ -257,7 +259,7 @@
   const menu = document.getElementById("flut-menu");
   AGENTES.forEach(a => {
     lista.insertAdjacentHTML("beforeend",
-      `<div class="agente rev"><div class="avatar">${a.nome[0]}</div><h3>${a.nome}</h3><small>Agente Omni Artur Nogueira</small>
+      `<div class="agente rev"><div class="avatar">${a.foto ? `<img src="${a.foto}" alt="${a.nome}">` : a.nome[0]}</div><h3>${a.nome}</h3><small>Agente Omni Artur Nogueira</small>
        <a class="btn" href="${link(a.whats)}" target="_blank" rel="noopener"><svg><use href="#zap"/></svg> Chamar no WhatsApp</a>
        <span class="num">${a.tel}</span></div>`);
     menu.insertAdjacentHTML("beforeend",
